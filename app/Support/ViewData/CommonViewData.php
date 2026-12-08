@@ -38,4 +38,37 @@ class CommonViewData
             'anakAktif' => $anakAktif,
         ];
     }
+
+    /**
+     * Susun common view data untuk mode real tanpa mengekspos model mentah atau password.
+     *
+     * @return array{
+     *   viewer: array{id_user: string, nama: string, role: string}|null,
+     *   mode: string,
+     *   tahunAjaran: string,
+     *   anak: list<array{id_siswa: string, nama: string, nisn: string, kelas: string}>,
+     *   anakAktif: array{id_siswa: string, nama: string, nisn: string, kelas: string}|null
+     * }
+     */
+    public static function fromReal(Request $request): array
+    {
+        $user = $request->user();
+        $viewer = null;
+
+        if ($user !== null) {
+            $viewer = [
+                'id_user' => (string) $user->id_user,
+                'nama' => (string) $user->nama,
+                'role' => (string) $user->role,
+            ];
+        }
+
+        return [
+            'viewer' => $viewer,
+            'mode' => 'real',
+            'tahunAjaran' => (string) config('ekskulku.tahun_ajaran', '2026/2027'),
+            'anak' => [],
+            'anakAktif' => null,
+        ];
+    }
 }

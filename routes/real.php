@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -13,78 +15,122 @@ Route::get('/', function () {
         : redirect()->route('login');
 });
 
-// Auth real (kerangka kontrak)
-Route::get('/login', $unimplemented)->name('login');
-Route::post('/login', $unimplemented)->name('login.store');
+// Auth real
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'loginStore'])->name('login.store');
+});
 
-Route::middleware('auth')->group(function () use ($unimplemented) {
-    Route::post('/logout', $unimplemented)->name('logout');
-    Route::get('/dashboard', $unimplemented)->name('dashboard');
-    Route::post('/orang-tua/anak', $unimplemented)->name('orang-tua.anak.select');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
-    // Akun
-    Route::get('/akun', $unimplemented)->name('akun.index');
-    Route::get('/akun/create', $unimplemented)->name('akun.create');
-    Route::post('/akun', $unimplemented)->name('akun.store');
-    Route::get('/akun/{user}/edit', $unimplemented)->name('akun.edit');
-    Route::patch('/akun/{user}', $unimplemented)->name('akun.update');
+Route::middleware(['auth', 'account.active'])->group(function () use ($unimplemented) {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::post('/orang-tua/anak', $unimplemented)
+        ->middleware('role:orang_tua')
+        ->name('orang-tua.anak.select');
+
+    // Akun (Admin)
+    Route::middleware('role:admin')->group(function () use ($unimplemented) {
+        Route::get('/akun', $unimplemented)->name('akun.index');
+        Route::get('/akun/create', $unimplemented)->name('akun.create');
+        Route::post('/akun', $unimplemented)->name('akun.store');
+        Route::get('/akun/{user}/edit', $unimplemented)->name('akun.edit');
+        Route::patch('/akun/{user}', $unimplemented)->name('akun.update');
+    });
 
     // Ekstrakurikuler
     Route::get('/ekstrakurikuler', $unimplemented)->name('ekstrakurikuler.index');
-    Route::get('/ekstrakurikuler/create', $unimplemented)->name('ekstrakurikuler.create');
-    Route::post('/ekstrakurikuler', $unimplemented)->name('ekstrakurikuler.store');
-    Route::get('/ekstrakurikuler/{ekskul}/edit', $unimplemented)->name('ekstrakurikuler.edit');
-    Route::patch('/ekstrakurikuler/{ekskul}', $unimplemented)->name('ekstrakurikuler.update');
+    Route::middleware('role:admin')->group(function () use ($unimplemented) {
+        Route::get('/ekstrakurikuler/create', $unimplemented)->name('ekstrakurikuler.create');
+        Route::post('/ekstrakurikuler', $unimplemented)->name('ekstrakurikuler.store');
+        Route::get('/ekstrakurikuler/{ekskul}/edit', $unimplemented)->name('ekstrakurikuler.edit');
+        Route::patch('/ekstrakurikuler/{ekskul}', $unimplemented)->name('ekstrakurikuler.update');
+    });
 
     // Pendaftaran & Anggota
-    Route::get('/pendaftaran', $unimplemented)->name('pendaftaran.index');
-    Route::post('/pendaftaran', $unimplemented)->name('pendaftaran.store');
-    Route::patch('/pendaftaran/{pendaftaran}/keputusan', $unimplemented)->name('pendaftaran.keputusan');
+    Route::get('/pendaftaran', $unimplemented)
+        ->middleware('role:admin,siswa')
+        ->name('pendaftaran.index');
+    Route::post('/pendaftaran', $unimplemented)
+        ->middleware('role:siswa')
+        ->name('pendaftaran.store');
+    Route::patch('/pendaftaran/{pendaftaran}/keputusan', $unimplemented)
+        ->middleware('role:admin')
+        ->name('pendaftaran.keputusan');
     Route::get('/anggota', $unimplemented)->name('anggota.index');
 
     // Jadwal
     Route::get('/jadwal', $unimplemented)->name('jadwal.index');
-    Route::get('/jadwal/create', $unimplemented)->name('jadwal.create');
-    Route::post('/jadwal', $unimplemented)->name('jadwal.store');
-    Route::get('/jadwal/{jadwal}/edit', $unimplemented)->name('jadwal.edit');
-    Route::patch('/jadwal/{jadwal}', $unimplemented)->name('jadwal.update');
+    Route::middleware('role:admin,pembina')->group(function () use ($unimplemented) {
+        Route::get('/jadwal/create', $unimplemented)->name('jadwal.create');
+        Route::post('/jadwal', $unimplemented)->name('jadwal.store');
+        Route::get('/jadwal/{jadwal}/edit', $unimplemented)->name('jadwal.edit');
+        Route::patch('/jadwal/{jadwal}', $unimplemented)->name('jadwal.update');
+    });
 
     // Pengumuman
     Route::get('/pengumuman', $unimplemented)->name('pengumuman.index');
-    Route::get('/pengumuman/create', $unimplemented)->name('pengumuman.create');
-    Route::post('/pengumuman', $unimplemented)->name('pengumuman.store');
-    Route::get('/pengumuman/{pengumuman}/edit', $unimplemented)->name('pengumuman.edit');
-    Route::patch('/pengumuman/{pengumuman}', $unimplemented)->name('pengumuman.update');
+    Route::middleware('role:admin,pembina')->group(function () use ($unimplemented) {
+        Route::get('/pengumuman/create', $unimplemented)->name('pengumuman.create');
+        Route::post('/pengumuman', $unimplemented)->name('pengumuman.store');
+        Route::get('/pengumuman/{pengumuman}/edit', $unimplemented)->name('pengumuman.edit');
+        Route::patch('/pengumuman/{pengumuman}', $unimplemented)->name('pengumuman.update');
+    });
 
     // Absensi
     Route::get('/absensi', $unimplemented)->name('absensi.index');
-    Route::post('/absensi/check-in', $unimplemented)->name('absensi.checkin');
-    Route::post('/absensi/manual', $unimplemented)->name('absensi.manual');
-    Route::patch('/absensi/{absensi}/verifikasi', $unimplemented)->name('absensi.verifikasi');
+    Route::post('/absensi/check-in', $unimplemented)
+        ->middleware('role:siswa')
+        ->name('absensi.checkin');
+    Route::post('/absensi/manual', $unimplemented)
+        ->middleware('role:pembina')
+        ->name('absensi.manual');
+    Route::patch('/absensi/{absensi}/verifikasi', $unimplemented)
+        ->middleware('role:pembina')
+        ->name('absensi.verifikasi');
 
     // Tagihan & Pembayaran
-    Route::get('/tagihan', $unimplemented)->name('tagihan.index');
-    Route::get('/tagihan/create', $unimplemented)->name('tagihan.create');
-    Route::post('/tagihan', $unimplemented)->name('tagihan.store');
-    Route::get('/tagihan/{tagihan}/edit', $unimplemented)->name('tagihan.edit');
-    Route::patch('/tagihan/{tagihan}', $unimplemented)->name('tagihan.update');
-    Route::get('/tagihan/{tagihan}/pembayaran', $unimplemented)->name('pembayaran.index');
-    Route::post('/tagihan/{tagihan}/pembayaran', $unimplemented)->name('pembayaran.store');
-    Route::patch('/pembayaran/{pembayaran}/verifikasi', $unimplemented)->name('pembayaran.verifikasi');
+    Route::get('/tagihan', $unimplemented)
+        ->middleware('role:admin,siswa,orang_tua')
+        ->name('tagihan.index');
+    Route::middleware('role:admin')->group(function () use ($unimplemented) {
+        Route::get('/tagihan/create', $unimplemented)->name('tagihan.create');
+        Route::post('/tagihan', $unimplemented)->name('tagihan.store');
+        Route::get('/tagihan/{tagihan}/edit', $unimplemented)->name('tagihan.edit');
+        Route::patch('/tagihan/{tagihan}', $unimplemented)->name('tagihan.update');
+    });
+
+    Route::get('/tagihan/{tagihan}/pembayaran', $unimplemented)
+        ->middleware('role:admin,siswa,orang_tua')
+        ->name('pembayaran.index');
+    Route::middleware('role:admin')->group(function () use ($unimplemented) {
+        Route::post('/tagihan/{tagihan}/pembayaran', $unimplemented)->name('pembayaran.store');
+        Route::patch('/pembayaran/{pembayaran}/verifikasi', $unimplemented)->name('pembayaran.verifikasi');
+    });
 
     // Lomba & Prestasi
     Route::get('/lomba', $unimplemented)->name('lomba.index');
-    Route::get('/lomba/create', $unimplemented)->name('lomba.create');
-    Route::post('/lomba', $unimplemented)->name('lomba.store');
-    Route::get('/lomba/{lomba}/edit', $unimplemented)->name('lomba.edit');
-    Route::patch('/lomba/{lomba}', $unimplemented)->name('lomba.update');
+    Route::middleware('role:admin,pembina')->group(function () use ($unimplemented) {
+        Route::get('/lomba/create', $unimplemented)->name('lomba.create');
+        Route::post('/lomba', $unimplemented)->name('lomba.store');
+        Route::get('/lomba/{lomba}/edit', $unimplemented)->name('lomba.edit');
+        Route::patch('/lomba/{lomba}', $unimplemented)->name('lomba.update');
+    });
+
     Route::get('/prestasi', $unimplemented)->name('prestasi.index');
-    Route::get('/prestasi/create', $unimplemented)->name('prestasi.create');
-    Route::post('/prestasi', $unimplemented)->name('prestasi.store');
-    Route::get('/prestasi/{prestasi}/edit', $unimplemented)->name('prestasi.edit');
-    Route::patch('/prestasi/{prestasi}', $unimplemented)->name('prestasi.update');
+    Route::middleware('role:admin,pembina')->group(function () use ($unimplemented) {
+        Route::get('/prestasi/create', $unimplemented)->name('prestasi.create');
+        Route::post('/prestasi', $unimplemented)->name('prestasi.store');
+        Route::get('/prestasi/{prestasi}/edit', $unimplemented)->name('prestasi.edit');
+        Route::patch('/prestasi/{prestasi}', $unimplemented)->name('prestasi.update');
+    });
     Route::get('/prestasi/{prestasi}/sertifikat', $unimplemented)->name('prestasi.sertifikat');
 
     // Rekap
-    Route::get('/rekap', $unimplemented)->name('rekap.index');
+    Route::get('/rekap', $unimplemented)
+        ->middleware('role:admin,pembina')
+        ->name('rekap.index');
 });

@@ -1,0 +1,18 @@
+@extends('layouts.app')
+
+@section('title', 'Dashboard Pembina — EkskulKu')
+
+@section('content')
+    <h1>Dashboard Pembina (Stub)</h1>
+    <pre>{{ json_encode($summary, JSON_PRETTY_PRINT) }}</pre>
+    <nav>
+        <a href="{{ route('ekstrakurikuler.index') }}">Ekstrakurikuler</a> |
+        <a href="{{ route('anggota.index') }}">Anggota</a> |
+        <a href="{{ route('jadwal.index') }}">Jadwal</a> |
+        <a href="{{ route('pengumuman.index') }}">Pengumuman</a> |
+        <a href="{{ route('absensi.index') }}">Absensi</a> |
+        <a href="{{ route('lomba.index') }}">Lomba</a> |
+        <a href="{{ route('prestasi.index') }}">Prestasi</a> |
+        <a href="{{ route('rekap.index') }}">Rekap</a>
+    </nav>
+@endsection

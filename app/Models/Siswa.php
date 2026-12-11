@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Siswa extends Model
 {
@@ -49,5 +50,10 @@ class Siswa extends Model
     public function orangTua(): BelongsTo
     {
         return $this->belongsTo(OrangTua::class, 'id_orangtua', 'id_orangtua');
+    }
+
+    public function pendaftaran(): HasMany
+    {
+        return $this->hasMany(Pendaftaran::class, 'id_siswa', 'id_siswa');
     }
 }

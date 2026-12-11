@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PengumumanController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -73,12 +74,12 @@ Route::middleware(['auth', 'account.active'])->group(function () use ($unimpleme
     });
 
     // Pengumuman
-    Route::get('/pengumuman', $unimplemented)->name('pengumuman.index');
-    Route::middleware('role:admin,pembina')->group(function () use ($unimplemented) {
-        Route::get('/pengumuman/create', $unimplemented)->name('pengumuman.create');
-        Route::post('/pengumuman', $unimplemented)->name('pengumuman.store');
-        Route::get('/pengumuman/{pengumuman}/edit', $unimplemented)->name('pengumuman.edit');
-        Route::patch('/pengumuman/{pengumuman}', $unimplemented)->name('pengumuman.update');
+    Route::get('/pengumuman', [PengumumanController::class, 'index'])->name('pengumuman.index');
+    Route::middleware('role:admin,pembina')->group(function () {
+        Route::get('/pengumuman/create', [PengumumanController::class, 'create'])->name('pengumuman.create');
+        Route::post('/pengumuman', [PengumumanController::class, 'store'])->name('pengumuman.store');
+        Route::get('/pengumuman/{pengumuman}/edit', [PengumumanController::class, 'edit'])->name('pengumuman.edit');
+        Route::patch('/pengumuman/{pengumuman}', [PengumumanController::class, 'update'])->name('pengumuman.update');
     });
 
     // Absensi

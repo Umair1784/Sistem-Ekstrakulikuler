@@ -22,7 +22,10 @@ class RealAuthTest extends TestCase
         $database = config("database.connections.{$connection}.database");
 
         if ($connection === 'sqlite' && $database === ':memory:') {
+            Schema::dropIfExists('siswa');
+            Schema::dropIfExists('orang_tua');
             Schema::dropIfExists('users');
+
             Schema::create('users', function (Blueprint $table): void {
                 $table->id('id_user');
                 $table->string('nama', 100);
@@ -31,6 +34,26 @@ class RealAuthTest extends TestCase
                 $table->string('role', 20);
                 $table->string('status_akun', 20)->default('aktif');
                 $table->timestamps();
+            });
+
+            Schema::create('orang_tua', function (Blueprint $table): void {
+                $table->id('id_orangtua');
+                $table->foreignId('id_user')->unique()->constrained('users', 'id_user');
+                $table->string('nama_orangtua', 100);
+                $table->string('nomor_hp', 15)->nullable();
+                $table->text('alamat')->nullable();
+            });
+
+            Schema::create('siswa', function (Blueprint $table): void {
+                $table->id('id_siswa');
+                $table->foreignId('id_user')->unique()->constrained('users', 'id_user');
+                $table->foreignId('id_orangtua')->constrained('orang_tua', 'id_orangtua');
+                $table->string('nisn', 10)->unique();
+                $table->string('nama', 100);
+                $table->string('kelas', 20);
+                $table->string('jenis_kelamin', 15);
+                $table->text('alamat')->nullable();
+                $table->string('nomor_hp', 15)->nullable();
             });
         } else {
             $this->fail('Koneksi database test bukan sqlite :memory: terisolasi; gagal tertutup demi keamanan Supabase bersama.');

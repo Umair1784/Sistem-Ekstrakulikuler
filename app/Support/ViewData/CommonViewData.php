@@ -2,6 +2,7 @@
 
 namespace App\Support\ViewData;
 
+use App\Models\Siswa;
 use App\Support\Preview\PreviewFixture;
 use App\Support\Preview\PreviewState;
 use Illuminate\Http\Request;
@@ -54,6 +55,8 @@ class CommonViewData
     {
         $user = $request->user();
         $viewer = null;
+        $anak = [];
+        $anakAktif = null;
 
         if ($user !== null) {
             $viewer = [
@@ -61,14 +64,49 @@ class CommonViewData
                 'nama' => (string) $user->nama,
                 'role' => (string) $user->role,
             ];
+
+            if ($user->role === 'orang_tua') {
+                $orangTua = $user->orangTua()->with([
+                    'siswa' => fn ($query) => $query->orderBy('id_siswa'),
+                ])->first();
+
+                if ($orangTua !== null) {
+                    $anak = $orangTua->siswa
+                        ->map(fn (Siswa $siswa): array => [
+                            'id_siswa' => (string) $siswa->id_siswa,
+                            'nama' => (string) $siswa->nama,
+                            'nisn' => (string) $siswa->nisn,
+                            'kelas' => (string) $siswa->kelas,
+                        ])
+                        ->values()
+                        ->all();
+
+                    if ($anak !== []) {
+                        $selectedId = $request->session()->get('real.anak_aktif_id');
+                        if (is_string($selectedId) || is_int($selectedId)) {
+                            $selectedIdStr = (string) $selectedId;
+                            foreach ($anak as $child) {
+                                if ($child['id_siswa'] === $selectedIdStr) {
+                                    $anakAktif = $child;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if ($anakAktif === null) {
+                            $anakAktif = $anak[0];
+                        }
+                    }
+                }
+            }
         }
 
         return [
             'viewer' => $viewer,
             'mode' => 'real',
             'tahunAjaran' => (string) config('ekskulku.tahun_ajaran', '2026/2027'),
-            'anak' => [],
-            'anakAktif' => null,
+            'anak' => $anak,
+            'anakAktif' => $anakAktif,
         ];
     }
 }

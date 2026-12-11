@@ -2,48 +2,78 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    protected $table = 'users';
+
+    protected $primaryKey = 'id_user';
+
+    protected $keyType = 'int';
+
+    public $incrementing = true;
+
+    public $timestamps = true;
 
     /**
-     * The attributes that are mass assignable.
+     * Kolom remember_token tidak tersedia pada skema public.users.
      *
+     * @var string
+     */
+    protected $rememberTokenName = '';
+
+    /**
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'nama',
         'email',
         'password',
+        'role',
+        'status_akun',
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
-     *
      * @var list<string>
      */
     protected $hidden = [
         'password',
-        'remember_token',
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function getRememberTokenName(): string
+    {
+        return '';
+    }
+
+    public function isActive(): bool
+    {
+        return $this->status_akun === 'aktif';
+    }
+
+    public function orangTua(): HasOne
+    {
+        return $this->hasOne(OrangTua::class, 'id_user', 'id_user');
+    }
+
+    public function pembina(): HasOne
+    {
+        return $this->hasOne(Pembina::class, 'id_user', 'id_user');
+    }
+
+    public function siswa(): HasOne
+    {
+        return $this->hasOne(Siswa::class, 'id_user', 'id_user');
     }
 }

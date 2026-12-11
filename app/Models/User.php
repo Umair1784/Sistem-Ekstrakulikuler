@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
@@ -59,5 +60,20 @@ class User extends Authenticatable
     public function isActive(): bool
     {
         return $this->status_akun === 'aktif';
+    }
+
+    public function orangTua(): HasOne
+    {
+        return $this->hasOne(OrangTua::class, 'id_user', 'id_user');
+    }
+
+    public function pembina(): HasOne
+    {
+        return $this->hasOne(Pembina::class, 'id_user', 'id_user');
+    }
+
+    public function siswa(): HasOne
+    {
+        return $this->hasOne(Siswa::class, 'id_user', 'id_user');
     }
 }

@@ -235,6 +235,6 @@ class RealAuthTest extends TestCase
 
         $this->actingAs($siswa)->get('/akun')->assertForbidden();
         $this->actingAs($siswa)->patch('/pendaftaran/1/keputusan')->assertForbidden();
-        $this->actingAs($admin)->get('/akun')->assertStatus(503);
+        $this->actingAs($admin)->patch('/pendaftaran/1/keputusan')->assertStatus(503);
     }
 }

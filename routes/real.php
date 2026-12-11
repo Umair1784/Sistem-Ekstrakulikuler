@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Auth;
@@ -33,12 +34,12 @@ Route::middleware(['auth', 'account.active'])->group(function () use ($unimpleme
         ->name('orang-tua.anak.select');
 
     // Akun (Admin)
-    Route::middleware('role:admin')->group(function () use ($unimplemented) {
-        Route::get('/akun', $unimplemented)->name('akun.index');
-        Route::get('/akun/create', $unimplemented)->name('akun.create');
-        Route::post('/akun', $unimplemented)->name('akun.store');
-        Route::get('/akun/{user}/edit', $unimplemented)->name('akun.edit');
-        Route::patch('/akun/{user}', $unimplemented)->name('akun.update');
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/akun', [AccountController::class, 'index'])->name('akun.index');
+        Route::get('/akun/create', [AccountController::class, 'create'])->name('akun.create');
+        Route::post('/akun', [AccountController::class, 'store'])->name('akun.store');
+        Route::get('/akun/{user}/edit', [AccountController::class, 'edit'])->name('akun.edit');
+        Route::patch('/akun/{user}', [AccountController::class, 'update'])->name('akun.update');
     });
 
     // Ekstrakurikuler

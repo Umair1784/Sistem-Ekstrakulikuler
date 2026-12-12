@@ -312,11 +312,11 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .ek-role-tag {
-    font-size: 0.62rem;
+    font-size: 0.56rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
-    padding: 0.16rem 0.42rem;
+    letter-spacing: 0.02em;
+    padding: 0.14rem 0.38rem;
     border-radius: 999px;
     background-color: rgba(var(--ek-deep-midnight-rgb), 0.1);
     color: var(--ek-deep-midnight);
@@ -500,8 +500,15 @@ h1, h2, h3, h4, h5, h6,
 
 .ek-preview-account-btn {
     min-width: 0;
-    min-height: 46px;
-    padding: 0.42rem 0.6rem !important;
+    min-height: 44px;
+    padding: 0.36rem 0.5rem !important;
+    gap: 0.35rem !important;
+    overflow: hidden;
+}
+
+.ek-preview-account-btn > span:first-child {
+    min-width: 0;
+    flex: 1 1 0%;
     overflow: hidden;
 }
 
@@ -1302,4 +1309,66 @@ h1, h2, h3, h4, h5, h6,
     border: 1px solid var(--ek-border-color);
     border-left: 3px solid var(--ek-amber-blaze);
     border-radius: var(--ek-radius-sm);
+}
+
+/* ==========================================================================
+   Compact Data Table & Form Cards (Tahap 4 - P1-01 Akun)
+   ========================================================================== */
+
+.ek-card-header {
+    padding: 0.75rem 1rem;
+    background-color: var(--ek-bg-surface);
+    border-bottom: 1px solid var(--ek-border-color);
+    border-top-left-radius: var(--ek-radius-md);
+    border-top-right-radius: var(--ek-radius-md);
+}
+
+.ek-form-section-title {
+    color: var(--ek-deep-midnight);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.ek-table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(var(--ek-azure-crest-rgb), 0.04);
+    font-size: 0.84rem;
+}
+
+.ek-table thead th {
+    background-color: var(--ek-bg-subtle);
+    color: var(--ek-deep-midnight);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--ek-border-color);
+    padding: 0.6rem 0.85rem;
+    white-space: nowrap;
+}
+
+.ek-table tbody td {
+    padding: 0.62rem 0.85rem;
+    border-bottom: 1px solid var(--ek-border-color);
+    vertical-align: middle;
+}
+
+.ek-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ek-row-avatar {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 50%;
+    background-color: var(--ek-bg-subtle);
+    color: var(--ek-deep-midnight);
+    border: 1px solid var(--ek-border-color);
+    font-size: 0.74rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }

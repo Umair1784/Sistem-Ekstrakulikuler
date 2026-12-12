@@ -1,11 +1,666 @@
-@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+/* ==========================================================================
+   EkskulKu Design System (Tahap 1 - P0-05)
+   Palet Brand Resmi:
+   - Golden Sand  : #E8C766 (soft highlight & elemen dekoratif)
+   - Amber Blaze  : #E8AF2E (aksen, highlight, & notifikasi)
+   - Azure Crest  : #3462AC (primary button, link, & elemen interaktif)
+   - Deep Midnight: #223164 (heading, teks penting, & navigasi aktif)
+   - Shadow Abyss : #0E2043 (sidebar & elemen gelap utama)
+   ========================================================================== */
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+:root {
+    /* Brand Color Palette */
+    --ek-golden-sand: #E8C766;
+    --ek-amber-blaze: #E8AF2E;
+    --ek-azure-crest: #3462AC;
+    --ek-deep-midnight: #223164;
+    --ek-shadow-abyss: #0E2043;
+
+    /* RGB Components */
+    --ek-golden-sand-rgb: 232, 199, 102;
+    --ek-amber-blaze-rgb: 232, 175, 46;
+    --ek-azure-crest-rgb: 52, 98, 172;
+    --ek-deep-midnight-rgb: 34, 49, 100;
+    --ek-shadow-abyss-rgb: 14, 32, 67;
+
+    /* Semantic Surface & Text Tokens (Neutral Light untuk konten) */
+    --ek-bg-page: #F4F6FA;
+    --ek-bg-surface: #FFFFFF;
+    --ek-bg-subtle: #EDF1F8;
+    --ek-text-heading: var(--ek-deep-midnight);
+    --ek-text-body: #1E293B;
+    --ek-text-muted: #5B677D;
+    --ek-border-color: #DCE3EE;
+
+    /* Sidebar & Navigation Tokens */
+    --ek-sidebar-bg: var(--ek-shadow-abyss);
+    --ek-sidebar-active-bg: var(--ek-deep-midnight);
+    --ek-sidebar-text: rgba(255, 255, 255, 0.82);
+    --ek-sidebar-text-active: #FFFFFF;
+    --ek-sidebar-width: 264px;
+    --ek-navbar-height: 64px;
+
+    /* Interactive & Accent Tokens */
+    --ek-primary: var(--ek-azure-crest);
+    --ek-primary-hover: #2A518F;
+    --ek-primary-active: #23447A;
+    --ek-accent: var(--ek-amber-blaze);
+    --ek-accent-hover: #D49C1F;
+    --ek-accent-soft: var(--ek-golden-sand);
+    --ek-accent-soft-bg: rgba(var(--ek-golden-sand-rgb), 0.2);
+
+    /* Status Semantic Tokens */
+    --ek-success: #198754;
+    --ek-success-soft: #E6F4ED;
+    --ek-warning: #B87D0B;
+    --ek-warning-soft: rgba(var(--ek-golden-sand-rgb), 0.28);
+    --ek-danger: #DC3545;
+    --ek-danger-soft: #FDECEC;
+    --ek-info: var(--ek-azure-crest);
+    --ek-info-soft: rgba(var(--ek-azure-crest-rgb), 0.12);
+
+    /* Typography, Radius & Elevation */
+    --ek-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --ek-radius-sm: 0.375rem;
+    --ek-radius-md: 0.625rem;
+    --ek-radius-lg: 0.875rem;
+    --ek-shadow-sm: 0 1px 3px rgba(var(--ek-shadow-abyss-rgb), 0.06), 0 1px 2px rgba(var(--ek-shadow-abyss-rgb), 0.04);
+    --ek-shadow-md: 0 6px 20px rgba(var(--ek-shadow-abyss-rgb), 0.08);
+
+    /* Bootstrap 5 Variable Overrides */
+    --bs-primary: var(--ek-azure-crest);
+    --bs-primary-rgb: var(--ek-azure-crest-rgb);
+    --bs-secondary: var(--ek-deep-midnight);
+    --bs-secondary-rgb: var(--ek-deep-midnight-rgb);
+    --bs-warning: var(--ek-amber-blaze);
+    --bs-warning-rgb: var(--ek-amber-blaze-rgb);
+    --bs-body-font-family: var(--ek-font-sans);
+    --bs-body-bg: var(--ek-bg-page);
+    --bs-body-color: var(--ek-text-body);
+    --bs-heading-color: var(--ek-text-heading);
+    --bs-border-color: var(--ek-border-color);
+    --bs-link-color: var(--ek-azure-crest);
+    --bs-link-hover-color: var(--ek-deep-midnight);
+    --bs-focus-ring-color: rgba(var(--ek-azure-crest-rgb), 0.25);
+}
+
+/* Base Styles */
+body.ek-body {
+    background-color: var(--ek-bg-page);
+    color: var(--ek-text-body);
+    font-family: var(--ek-font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.ek-heading {
+    color: var(--ek-text-heading);
+}
+
+/* Bootstrap Primary & Accent Button Integration */
+.btn-primary {
+    --bs-btn-bg: var(--ek-primary);
+    --bs-btn-border-color: var(--ek-primary);
+    --bs-btn-hover-bg: var(--ek-primary-hover);
+    --bs-btn-hover-border-color: var(--ek-primary-hover);
+    --bs-btn-active-bg: var(--ek-primary-active);
+    --bs-btn-active-border-color: var(--ek-primary-active);
+    --bs-btn-disabled-bg: var(--ek-primary);
+    --bs-btn-disabled-border-color: var(--ek-primary);
+    --bs-btn-focus-shadow-rgb: var(--ek-azure-crest-rgb);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--ek-primary);
+    --bs-btn-border-color: var(--ek-primary);
+    --bs-btn-hover-bg: var(--ek-primary);
+    --bs-btn-hover-border-color: var(--ek-primary);
+    --bs-btn-active-bg: var(--ek-primary-active);
+    --bs-btn-active-border-color: var(--ek-primary-active);
+    --bs-btn-focus-shadow-rgb: var(--ek-azure-crest-rgb);
+}
+
+.btn-ek-accent {
+    background-color: var(--ek-accent);
+    border-color: var(--ek-accent);
+    color: var(--ek-shadow-abyss);
+    font-weight: 600;
+}
+
+.btn-ek-accent:hover,
+.btn-ek-accent:focus {
+    background-color: var(--ek-accent-hover);
+    border-color: var(--ek-accent-hover);
+    color: var(--ek-shadow-abyss);
+}
+
+/* Foundation Surface & Utility Primitives */
+.ek-surface,
+.ek-card {
+    background-color: var(--ek-bg-surface);
+    border: 1px solid var(--ek-border-color);
+    border-radius: var(--ek-radius-md);
+    box-shadow: var(--ek-shadow-sm);
+}
+
+.ek-surface-dark {
+    background-color: var(--ek-shadow-abyss);
+    color: #FFFFFF;
+}
+
+.ek-highlight-soft {
+    background-color: var(--ek-accent-soft-bg);
+    border-left: 3px solid var(--ek-accent);
+}
+
+.ek-preview-banner {
+    background-color: var(--ek-warning-soft);
+    border-bottom: 2px solid var(--ek-accent);
+    color: var(--ek-shadow-abyss);
+}
+
+/* Form Control Focus Alignment */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ek-azure-crest);
+    box-shadow: 0 0 0 0.2rem rgba(var(--ek-azure-crest-rgb), 0.18);
+}
+
+/* ==========================================================================
+   Guest & Login Page Foundation
+   ========================================================================== */
+.ek-preview-badge {
+    background-color: var(--ek-shadow-abyss);
+    color: var(--ek-golden-sand);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.ek-login-shell {
+    flex: 1 1 auto;
+}
+
+.ek-login-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, var(--ek-shadow-abyss) 0%, var(--ek-deep-midnight) 65%, #2B4284 100%);
+    color: #FFFFFF;
+}
+
+.ek-login-hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(var(--ek-amber-blaze-rgb), 0.2) 0%, rgba(var(--ek-amber-blaze-rgb), 0) 70%);
+    pointer-events: none;
+}
+
+.ek-login-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -140px;
+    left: -100px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(var(--ek-azure-crest-rgb), 0.35) 0%, rgba(var(--ek-azure-crest-rgb), 0) 70%);
+    pointer-events: none;
+}
+
+.ek-login-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.ek-brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ek-radius-md);
+    background: linear-gradient(135deg, var(--ek-amber-blaze) 0%, var(--ek-golden-sand) 100%);
+    color: var(--ek-shadow-abyss);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(var(--ek-amber-blaze-rgb), 0.28);
+}
+
+.ek-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background-color: rgba(var(--ek-golden-sand-rgb), 0.14);
+    border: 1px solid rgba(var(--ek-golden-sand-rgb), 0.35);
+    color: var(--ek-golden-sand);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.ek-hero-feature {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(var(--ek-golden-sand-rgb), 0.18);
+    border-radius: var(--ek-radius-md);
+    backdrop-filter: blur(4px);
+}
+
+.ek-hero-feature-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--ek-radius-sm);
+    background-color: rgba(var(--ek-amber-blaze-rgb), 0.18);
+    color: var(--ek-golden-sand);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ek-login-panel {
+    background-color: var(--ek-bg-page);
+}
+
+.ek-login-card {
+    background-color: var(--ek-bg-surface);
+    border: 1px solid var(--ek-border-color);
+    border-radius: var(--ek-radius-lg);
+    box-shadow: var(--ek-shadow-md);
+    width: 100%;
+    max-width: 460px;
+}
+
+.ek-login-accent-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--ek-azure-crest) 0%, var(--ek-amber-blaze) 65%, var(--ek-golden-sand) 100%);
+    border-top-left-radius: var(--ek-radius-lg);
+    border-top-right-radius: var(--ek-radius-lg);
+}
+
+.ek-input-group-icon .input-group-text {
+    background-color: var(--ek-bg-subtle);
+    border-color: var(--ek-border-color);
+    color: var(--ek-deep-midnight);
+}
+
+.ek-input-group-icon .form-control {
+    border-color: var(--ek-border-color);
+}
+
+.ek-preview-account-btn {
+    border: 1px solid var(--ek-border-color);
+    background-color: var(--ek-bg-page);
+    color: var(--ek-text-body);
+    border-radius: var(--ek-radius-sm);
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.ek-preview-account-btn:hover,
+.ek-preview-account-btn:focus {
+    border-color: var(--ek-azure-crest);
+    background-color: rgba(var(--ek-azure-crest-rgb), 0.06);
+    color: var(--ek-deep-midnight);
+}
+
+.ek-role-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background-color: rgba(var(--ek-deep-midnight-rgb), 0.1);
+    color: var(--ek-deep-midnight);
+}
+
+/* ==========================================================================
+   Login page — desain final EkskulKu
+   ========================================================================== */
+
+.ek-login-shell {
+    min-height: 100vh;
+    background: var(--ek-bg-page);
+}
+
+.ek-login-shell > .row {
+    min-height: 100vh;
+}
+
+
+.ek-login-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    padding: clamp(1.5rem, 4vw, 3.5rem) !important;
+    color: #FFFFFF;
+
+    /* Tampilkan seluruh kolase, bukan memperbesar dan memotong bagian tengahnya. */
+    background:
+        linear-gradient(
+            105deg,
+            rgba(8, 29, 69, 0.93) 0%,
+            rgba(14, 37, 83, 0.84) 48%,
+            rgba(14, 37, 83, 0.70) 100%
+        ),
+        url('/images/ekskul-kolase.webp') center center / 100% 100% no-repeat !important;
+    background-color: var(--ek-shadow-abyss) !important;
+}
+
+/* Aksen gelombang emas di bagian bawah, seperti desain yang disetujui. */
+.ek-login-hero::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: -8%;
+    bottom: -76px;
+    width: 116%;
+    height: 132px;
+    border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+    background: linear-gradient(
+        90deg,
+        #D99B20 0%,
+        var(--ek-amber-blaze) 38%,
+        var(--ek-golden-sand) 68%,
+        #D99B20 100%
+    );
+    transform: rotate(-3.5deg);
+    pointer-events: none;
+}
+
+.ek-login-hero::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: -8%;
+    bottom: -112px;
+    width: 116%;
+    height: 132px;
+    border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+    background: var(--ek-shadow-abyss);
+    transform: rotate(2.5deg);
+    pointer-events: none;
+}
+
+.ek-login-hero-content {
+    width: 100%;
+}
+
+.ek-brand-lockup {
+    min-height: 82px;
+}
+
+.ek-school-logo {
+    display: block;
+    width: 82px;
+    height: 82px;
+    flex: 0 0 82px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #FFFFFF;
+    padding: 3px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+}
+
+.ek-brand-divider {
+    display: block;
+    width: 2px;
+    height: 70px;
+    background: var(--ek-amber-blaze);
+    opacity: 0.9;
+}
+
+.ek-brand-name {
+    color: #FFFFFF;
+    font-size: clamp(1.45rem, 2.2vw, 2rem);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: 0.015em;
+}
+
+.ek-brand-subtitle {
+    margin-top: 0.35rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.95rem;
+}
+
+.ek-hero-copy {
+    max-width: 650px;
+}
+
+.ek-hero-title {
+    max-width: 610px;
+    font-size: clamp(2rem, 3.15vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+}
+
+.ek-hero-title-rule {
+    width: 90px;
+    height: 5px;
+    margin: 0.15rem 0 1rem;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--ek-amber-blaze), var(--ek-golden-sand));
+}
+
+.ek-hero-description {
+    max-width: 570px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.ek-hero-feature {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--ek-radius-md);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.ek-login-panel {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(var(--ek-golden-sand-rgb), 0.12), transparent 27%),
+        var(--ek-bg-page);
+}
+
+.ek-login-card {
+    max-width: 570px;
+    overflow: hidden;
+    border: 1px solid rgba(220, 227, 238, 0.95);
+    border-radius: 1rem;
+    box-shadow: 0 16px 42px rgba(14, 32, 67, 0.12);
+}
+
+.ek-login-card-body {
+    padding: clamp(1.5rem, 3.2vw, 3rem) !important;
+}
+
+.ek-signin-title {
+    color: var(--ek-deep-midnight);
+    font-size: clamp(1.8rem, 2.4vw, 2.15rem);
+    letter-spacing: -0.02em;
+}
+
+.ek-login-accent-bar {
+    height: 4px;
+}
+
+.ek-preview-account-btn {
+    min-height: 58px;
+}
+
+@media (max-width: 991.98px) {
+    .ek-login-hero,
+    .ek-login-panel {
+        min-height: auto;
+    }
+
+    .ek-login-hero {
+        padding: 2rem !important;
+    }
+
+    .ek-login-panel {
+        padding: 2rem 1.25rem !important;
+    }
+
+    .ek-hero-title {
+        max-width: 720px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ek-login-hero {
+        padding: 1.5rem !important;
+    }
+
+    .ek-school-logo {
+        width: 68px;
+        height: 68px;
+        flex-basis: 68px;
+    }
+
+    .ek-brand-divider {
+        height: 58px;
+    }
+
+    .ek-brand-name {
+        font-size: 1.35rem;
+    }
+
+    .ek-brand-subtitle {
+        font-size: 0.78rem;
+    }
+
+    .ek-hero-title {
+        font-size: 2rem;
+    }
+
+    .ek-hero-description {
+        font-size: 0.92rem;
+    }
+
+    .ek-login-panel {
+        padding: 1.25rem 0.9rem !important;
+    }
+}
+
+
+/* ==========================================================================
+   Final login layout — mengikuti screenshot referensi yang disetujui
+   ========================================================================== */
+.ek-login-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #FFFFFF;
+    /* Gradien pekat di kiri (area teks), memudar transparan di kanan (area kolase) */
+    background-image:
+        linear-gradient(
+            95deg,
+            rgba(8, 29, 69, 0.96) 0%,
+            rgba(14, 37, 83, 0.88) 42%,
+            rgba(14, 37, 83, 0.45) 75%,
+            rgba(14, 37, 83, 0.25) 100%
+        ),
+        var(--kolase-bg, url('/images/ekskul-kolase.webp')) !important;
+    background-position: center right, center center !important;
+    background-size: cover, cover !important;
+    background-repeat: no-repeat, no-repeat !important;
+    background-color: var(--ek-shadow-abyss) !important;
+}
+
+@media (min-width: 992px) {
+    .ek-login-shell > .row > .ek-login-hero {
+        flex: 0 0 56%;
+        width: 56%;
+        max-width: 56%;
+        min-height: 100vh;
+        /* Potongan miring diagonal persis seperti referensi */
+        clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+        -webkit-clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+        padding-right: clamp(3.5rem, 6vw, 6.5rem) !important;
+    }
+
+    .ek-login-shell > .row > .ek-login-panel {
+        flex: 0 0 44%;
+        width: 44%;
+        max-width: 44%;
+        min-height: 100vh;
+        margin-left: -2%; /* Menyeimbangkan area kosong akibat potongan miring */
+        padding-left: 1rem !important;
+    }
+}
+
+/* Hapus ornamen gelombang bawah agar sesuai screenshot final */
+.ek-login-hero::before,
+.ek-login-hero::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Responsif untuk layar tablet & HP */
+@media (max-width: 991.98px) {
+    .ek-login-shell > .row > .ek-login-hero,
+    .ek-login-shell > .row > .ek-login-panel {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        clip-path: none;
+        -webkit-clip-path: none;
+        margin-left: 0;
+    }
+
+    .ek-login-hero {
+        min-height: auto;
+        padding-right: 2rem !important;
+        background-image:
+            linear-gradient(
+                135deg,
+                rgba(8, 29, 69, 0.94) 0%,
+                rgba(14, 37, 83, 0.82) 100%
+            ),
+            var(--kolase-bg, url('/images/ekskul-kolase.webp')) !important;
+    }
+}
+
+/* Hapus ornamen bawah agar sesuai screenshot final. */
+.ek-login-hero::before,
+.ek-login-hero::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Pastikan kolase tidak terpotong/ter-zoom berlebihan. */
+.ek-login-hero {
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Pada layar kecil, kembalikan layout normal agar tetap responsif. */
+@media (max-width: 991.98px) {
+    .ek-login-shell > .row > .ek-login-hero,
+    .ek-login-shell > .row > .ek-login-panel {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        clip-path: none;
+        -webkit-clip-path: none;
+    }
+
+    .ek-login-hero {
+        min-height: auto;
+        padding-right: 2rem !important;
+    }
 }

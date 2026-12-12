@@ -19,7 +19,7 @@
                     >
                     <span class="ek-brand-divider" aria-hidden="true"></span>
                     <div>
-                        <div class="ek-brand-name">EKSKULKU</div>
+                        <div class="ek-brand-name">SMP IT - GENERASI KREATIF</div>
                         <div class="ek-brand-subtitle">Sistem Informasi Ekstrakurikuler</div>
                     </div>
                 </div>
@@ -73,14 +73,14 @@
         </section>
 
         {{-- Panel form sign in --}}
-        <section class="col-lg-6 ek-login-panel d-flex align-items-center justify-content-center p-4 p-md-5">
+        <section class="col-lg-6 ek-login-panel d-flex align-items-center justify-content-center p-3 p-md-4">
             <div class="ek-login-card">
                 <div class="ek-login-accent-bar"></div>
 
-                <div class="ek-login-card-body p-4 p-sm-5">
-                    <div class="mb-4">
+                <div class="ek-login-card-body">
+                    <div class="mb-3">
                         <h2 class="ek-signin-title fw-bold mb-1">Sign in</h2>
-                        <p class="small mb-0" style="color: var(--ek-text-muted);">
+                        <p class="small mb-0" style="color: var(--ek-text-muted); font-size: 0.82rem;">
                             Gunakan alamat email dan kata sandi akun Anda untuk melanjutkan.
                         </p>
                     </div>
@@ -109,9 +109,9 @@
                     <form method="POST" action="{{ route('login.store') }}" novalidate>
                         @csrf
 
-                        <div class="mb-3">
-                            <label for="email" class="form-label small fw-semibold ek-heading">Alamat Email</label>
-                            <div class="input-group has-validation ek-input-group-icon">
+                        <div class="mb-2">
+                            <label for="email" class="form-label small fw-semibold ek-heading mb-1">Alamat Email</label>
+                            <div class="input-group input-group-sm has-validation ek-input-group-icon">
                                 <span class="input-group-text" aria-hidden="true">
                                     <i class="bi bi-envelope"></i>
                                 </span>
@@ -132,9 +132,9 @@
                             </div>
                         </div>
 
-                        <div class="mb-4">
-                            <label for="password" class="form-label small fw-semibold ek-heading">Kata Sandi</label>
-                            <div class="input-group has-validation ek-input-group-icon">
+                        <div class="mb-3">
+                            <label for="password" class="form-label small fw-semibold ek-heading mb-1">Kata Sandi</label>
+                            <div class="input-group input-group-sm has-validation ek-input-group-icon">
                                 <span class="input-group-text" aria-hidden="true">
                                     <i class="bi bi-lock"></i>
                                 </span>
@@ -168,33 +168,33 @@
                         </button>
                     </form>
 
-                    <div class="mt-3 p-3 rounded-3 ek-highlight-soft small" style="color: var(--ek-text-body);">
+                    <div class="mt-2 py-2 px-3 rounded-3 ek-highlight-soft" style="color: var(--ek-text-body); font-size: 0.76rem;">
                         <i class="bi bi-info-circle-fill me-1" style="color: var(--ek-deep-midnight);"></i>
                         Akun pengguna dikelola oleh Admin sekolah. Hubungi Admin jika Anda belum memiliki akun atau lupa kata sandi.
                     </div>
 
                     {{-- Akun contoh hanya tampil pada mode mock/preview --}}
                     @if (($mode ?? 'real') === 'mock' && !empty($previewAccounts))
-                        <div class="mt-4 pt-3 border-top">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="small fw-bold ek-heading">
+                        <div class="mt-3 pt-2 border-top">
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <span class="small fw-bold ek-heading" style="font-size: 0.78rem;">
                                     <i class="bi bi-lightning-charge-fill me-1" style="color: var(--ek-amber-blaze);"></i>
                                     Masuk Cepat Akun Contoh (Preview)
                                 </span>
                             </div>
-                            <p class="mb-2" style="font-size: 0.78rem; color: var(--ek-text-muted);">
+                            <p class="mb-2" style="font-size: 0.73rem; color: var(--ek-text-muted);">
                                 Pilih akun simulasi untuk melihat tampilan setiap role tanpa menggunakan database.
                             </p>
                             <div class="row row-cols-1 row-cols-sm-2 g-2">
                                 @foreach ($previewAccounts as $acc)
-                                    <div class="col">
+                                    <div class="col min-w-0">
                                         <form method="POST" action="{{ route('preview.login') }}" class="h-100">
                                             @csrf
                                             <input type="hidden" name="id_user" value="{{ $acc['id_user'] }}">
-                                            <button type="submit" class="ek-preview-account-btn w-100 h-100 text-start px-3 py-2 d-flex align-items-center justify-content-between gap-2">
-                                                <span class="min-w-0">
-                                                    <span class="d-block fw-semibold small text-truncate">{{ $acc['nama'] }}</span>
-                                                    <span class="d-block text-truncate" style="font-size: 0.72rem; color: var(--ek-text-muted);">{{ $acc['email'] }}</span>
+                                            <button type="submit" class="ek-preview-account-btn w-100 h-100 text-start d-flex align-items-center justify-content-between gap-2">
+                                                <span class="min-w-0 flex-grow-1">
+                                                    <span class="d-block fw-semibold text-truncate" style="font-size: 0.78rem;">{{ $acc['nama'] }}</span>
+                                                    <span class="d-block text-truncate" style="font-size: 0.68rem; color: var(--ek-text-muted);">{{ $acc['email'] }}</span>
                                                 </span>
                                                 <span class="ek-role-tag flex-shrink-0">{{ str_replace('_', ' ', $acc['role']) }}</span>
                                             </button>

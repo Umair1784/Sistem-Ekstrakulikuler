@@ -312,14 +312,16 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .ek-role-tag {
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: 0.62rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    padding: 0.2rem 0.5rem;
+    padding: 0.16rem 0.42rem;
     border-radius: 999px;
     background-color: rgba(var(--ek-deep-midnight-rgb), 0.1);
     color: var(--ek-deep-midnight);
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -352,7 +354,7 @@ h1, h2, h3, h4, h5, h6,
             rgba(14, 37, 83, 0.84) 48%,
             rgba(14, 37, 83, 0.70) 100%
         ),
-        url('/images/ekskul-kolase.webp') center center / 100% 100% no-repeat !important;
+        url('/images/ekskul-kolase.webp') center center / cover no-repeat !important;
     background-color: var(--ek-shadow-abyss) !important;
 }
 
@@ -475,7 +477,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .ek-login-card {
-    max-width: 570px;
+    max-width: 450px;
     overflow: hidden;
     border: 1px solid rgba(220, 227, 238, 0.95);
     border-radius: 1rem;
@@ -483,12 +485,12 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .ek-login-card-body {
-    padding: clamp(1.5rem, 3.2vw, 3rem) !important;
+    padding: 1.35rem 1.75rem !important;
 }
 
 .ek-signin-title {
     color: var(--ek-deep-midnight);
-    font-size: clamp(1.8rem, 2.4vw, 2.15rem);
+    font-size: 1.55rem;
     letter-spacing: -0.02em;
 }
 
@@ -497,7 +499,10 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .ek-preview-account-btn {
-    min-height: 58px;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0.42rem 0.6rem !important;
+    overflow: hidden;
 }
 
 @media (max-width: 991.98px) {
@@ -582,20 +587,20 @@ h1, h2, h3, h4, h5, h6,
 
 @media (min-width: 992px) {
     .ek-login-shell > .row > .ek-login-hero {
-        flex: 0 0 56%;
-        width: 56%;
-        max-width: 56%;
+        flex: 0 0 55%;
+        width: 55%;
+        max-width: 55%;
         min-height: 100vh;
         /* Potongan miring diagonal persis seperti referensi */
         clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
         -webkit-clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
-        padding-right: clamp(3.5rem, 6vw, 6.5rem) !important;
+        padding-right: clamp(3rem, 5vw, 5.5rem) !important;
     }
 
     .ek-login-shell > .row > .ek-login-panel {
-        flex: 0 0 44%;
-        width: 44%;
-        max-width: 44%;
+        flex: 0 0 45%;
+        width: 45%;
+        max-width: 45%;
         min-height: 100vh;
         margin-left: -2%; /* Menyeimbangkan area kosong akibat potongan miring */
         padding-left: 1rem !important;
@@ -641,9 +646,9 @@ h1, h2, h3, h4, h5, h6,
     display: none !important;
 }
 
-/* Pastikan kolase tidak terpotong/ter-zoom berlebihan. */
+/* Pastikan kolase proporsional (tidak tertarik/gepeng). */
 .ek-login-hero {
-    background-size: 100% 100% !important;
+    background-size: cover !important;
     background-position: center center !important;
     background-repeat: no-repeat !important;
 }
@@ -1050,7 +1055,7 @@ h1, h2, h3, h4, h5, h6,
     border: 1px solid var(--ek-border-color);
     border-radius: var(--ek-radius-md);
     box-shadow: var(--ek-shadow-sm);
-    padding: 1.125rem 1.25rem;
+    padding: 0.75rem 0.95rem;
     height: 100%;
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
@@ -1062,14 +1067,14 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .ek-stat-icon {
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
-    border-radius: var(--ek-radius-md);
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: var(--ek-radius-sm);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 1rem;
 }
 
 .ek-stat-icon-primary {
@@ -1104,7 +1109,7 @@ h1, h2, h3, h4, h5, h6,
 
 .ek-stat-value {
     color: var(--ek-deep-midnight);
-    font-size: 1.65rem;
+    font-size: 1.3rem;
     font-weight: 800;
     line-height: 1.15;
     font-variant-numeric: tabular-nums;
@@ -1112,8 +1117,12 @@ h1, h2, h3, h4, h5, h6,
 
 .ek-stat-label {
     color: var(--ek-text-muted);
-    font-size: 0.82rem;
+    font-size: 0.75rem;
     font-weight: 600;
+}
+
+.ek-stat-card .small {
+    font-size: 0.72rem !important;
 }
 
 /* Shared Component: Field Error */
@@ -1124,4 +1133,173 @@ h1, h2, h3, h4, h5, h6,
     font-size: 0.8125rem;
     color: var(--ek-danger);
     margin-top: 0.3rem;
+}
+
+/* ==========================================================================
+   Dashboard Cards, Hero Banner & Quick Actions (Tahap 3 - P0-05)
+   ========================================================================== */
+
+.ek-hero-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1rem;
+    min-height: 185px;
+    padding: 1.15rem 1.25rem;
+    color: #FFFFFF;
+    background-color: var(--ek-shadow-abyss);
+    background-image:
+        linear-gradient(
+            to top,
+            rgba(232, 175, 46, 0.22) 0%,
+            rgba(232, 199, 102, 0.06) 14%,
+            rgba(14, 32, 67, 0) 32%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(14, 32, 67, 0.94) 0%,
+            rgba(34, 49, 100, 0.78) 38%,
+            rgba(34, 49, 100, 0.20) 60%,
+            rgba(14, 32, 67, 0.02) 82%,
+            rgba(14, 32, 67, 0) 100%
+        ),
+        var(--ek-hero-bg);
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(var(--ek-deep-midnight-rgb), 0.16);
+    box-shadow: var(--ek-shadow-sm);
+}
+
+.ek-hero-banner-content {
+    position: relative;
+    z-index: 1;
+    min-height: 150px;
+}
+
+@media (min-width: 768px) {
+    .ek-hero-banner {
+        min-height: 222px;
+        padding: 1.35rem 1.6rem;
+    }
+
+    .ek-hero-banner-content {
+        min-height: 180px;
+    }
+}
+
+.ek-hero-banner .btn-outline-light {
+    background-color: rgba(14, 32, 67, 0.58);
+    border-color: rgba(255, 255, 255, 0.72);
+    color: #FFFFFF;
+    backdrop-filter: blur(4px);
+}
+
+.ek-hero-banner .btn-outline-light:hover,
+.ek-hero-banner .btn-outline-light:focus-visible {
+    background-color: rgba(14, 32, 67, 0.86);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+.ek-hero-eyebrow {
+    color: var(--ek-golden-sand);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.ek-hero-banner-title {
+    color: #FFFFFF;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    text-shadow: 0 1px 6px rgba(14, 32, 67, 0.45);
+}
+
+.ek-hero-accent-line {
+    width: 56px;
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--ek-amber-blaze), var(--ek-golden-sand));
+}
+
+.ek-hero-banner-sub {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.85rem;
+}
+
+.ek-dashboard-section-title {
+    color: var(--ek-deep-midnight);
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.ek-quick-action {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.72rem 0.85rem;
+    background-color: var(--ek-bg-surface);
+    border: 1px solid var(--ek-border-color);
+    border-radius: var(--ek-radius-md);
+    text-decoration: none;
+    color: var(--ek-text-body);
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.ek-quick-action:hover,
+.ek-quick-action:focus-visible {
+    border-color: var(--ek-azure-crest);
+    box-shadow: var(--ek-shadow-sm);
+    transform: translateY(-1px);
+    color: var(--ek-deep-midnight);
+}
+
+.ek-quick-action-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: var(--ek-radius-sm);
+    background-color: var(--ek-bg-subtle);
+    color: var(--ek-azure-crest);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.ek-quick-action-body {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.ek-quick-action-arrow {
+    flex-shrink: 0;
+    color: var(--ek-text-muted);
+}
+
+.ek-quick-action:hover .ek-quick-action-icon {
+    background-color: var(--ek-info-soft);
+    color: var(--ek-deep-midnight);
+}
+
+.ek-child-selector-card {
+    background-color: var(--ek-bg-surface);
+    border: 1px solid var(--ek-border-color);
+    border-top: 3px solid var(--ek-azure-crest);
+    border-radius: var(--ek-radius-md);
+    box-shadow: var(--ek-shadow-sm);
+}
+
+.ek-child-active-box {
+    background-color: var(--ek-bg-subtle);
+    border: 1px solid var(--ek-border-color);
+    border-left: 3px solid var(--ek-amber-blaze);
+    border-radius: var(--ek-radius-sm);
 }

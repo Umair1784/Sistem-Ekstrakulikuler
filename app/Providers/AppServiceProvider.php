@@ -2,8 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\Pembayaran;
 use App\Models\Pengumuman;
+use App\Models\Tagihan;
+use App\Policies\PembayaranPolicy;
 use App\Policies\PengumumanPolicy;
+use App\Policies\TagihanPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,5 +27,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(Pengumuman::class, PengumumanPolicy::class);
+        Gate::policy(Tagihan::class, TagihanPolicy::class);
+        Gate::policy(Pembayaran::class, PembayaranPolicy::class);
     }
 }

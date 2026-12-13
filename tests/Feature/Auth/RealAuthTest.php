@@ -22,7 +22,15 @@ class RealAuthTest extends TestCase
         $database = config("database.connections.{$connection}.database");
 
         if ($connection === 'sqlite' && $database === ':memory:') {
+            Schema::dropIfExists('prestasi');
+            Schema::dropIfExists('lomba');
+            Schema::dropIfExists('tagihan');
+            Schema::dropIfExists('absensi');
+            Schema::dropIfExists('jadwal');
+            Schema::dropIfExists('pendaftaran');
+            Schema::dropIfExists('ekstrakurikuler');
             Schema::dropIfExists('siswa');
+            Schema::dropIfExists('pembina');
             Schema::dropIfExists('orang_tua');
             Schema::dropIfExists('users');
 
@@ -44,6 +52,14 @@ class RealAuthTest extends TestCase
                 $table->text('alamat')->nullable();
             });
 
+            Schema::create('pembina', function (Blueprint $table): void {
+                $table->id('id_pembina');
+                $table->foreignId('id_user')->unique()->constrained('users', 'id_user');
+                $table->string('nama_pembina', 100);
+                $table->string('nomor_hp', 15)->nullable();
+                $table->string('email', 100)->nullable();
+            });
+
             Schema::create('siswa', function (Blueprint $table): void {
                 $table->id('id_siswa');
                 $table->foreignId('id_user')->unique()->constrained('users', 'id_user');
@@ -54,6 +70,72 @@ class RealAuthTest extends TestCase
                 $table->string('jenis_kelamin', 15);
                 $table->text('alamat')->nullable();
                 $table->string('nomor_hp', 15)->nullable();
+            });
+
+            Schema::create('ekstrakurikuler', function (Blueprint $table): void {
+                $table->id('id_ekskul');
+                $table->foreignId('id_pembina')->constrained('pembina', 'id_pembina');
+                $table->string('nama_ekskul', 100);
+            });
+
+            Schema::create('pendaftaran', function (Blueprint $table): void {
+                $table->id('id_pendaftaran');
+                $table->foreignId('id_siswa')->constrained('siswa', 'id_siswa');
+                $table->foreignId('id_ekskul')->constrained('ekstrakurikuler', 'id_ekskul');
+                $table->date('tanggal_daftar');
+                $table->string('tahun_ajaran', 20);
+                $table->string('status', 20)->default('menunggu');
+            });
+
+            Schema::create('jadwal', function (Blueprint $table): void {
+                $table->id('id_jadwal');
+                $table->foreignId('id_ekskul')->constrained('ekstrakurikuler', 'id_ekskul');
+                $table->string('hari', 15);
+                $table->time('jam_mulai');
+                $table->time('jam_selesai');
+                $table->string('lokasi', 100);
+            });
+
+            Schema::create('absensi', function (Blueprint $table): void {
+                $table->id('id_absensi');
+                $table->foreignId('id_pendaftaran')->constrained('pendaftaran', 'id_pendaftaran');
+                $table->foreignId('id_jadwal')->constrained('jadwal', 'id_jadwal');
+                $table->foreignId('id_user_verifikator')->nullable()->constrained('users', 'id_user');
+                $table->date('tanggal');
+                $table->timestamp('waktu_checkin')->nullable();
+                $table->string('status_kehadiran', 25);
+                $table->text('keterangan')->nullable();
+                $table->timestamp('waktu_verifikasi')->nullable();
+            });
+
+            Schema::create('tagihan', function (Blueprint $table): void {
+                $table->id('id_tagihan');
+                $table->foreignId('id_pendaftaran')->constrained('pendaftaran', 'id_pendaftaran');
+                $table->string('jenis_tagihan', 20);
+                $table->decimal('nominal', 12, 2);
+                $table->string('periode', 30);
+                $table->date('tanggal_tagihan');
+                $table->date('jatuh_tempo');
+                $table->string('status_tagihan', 20);
+            });
+
+            Schema::create('lomba', function (Blueprint $table): void {
+                $table->id('id_lomba');
+                $table->foreignId('id_ekskul')->nullable()->constrained('ekstrakurikuler', 'id_ekskul');
+                $table->string('nama_lomba', 150);
+                $table->date('tanggal');
+                $table->string('tingkat', 30);
+                $table->string('lokasi', 150)->nullable();
+                $table->text('deskripsi')->nullable();
+            });
+
+            Schema::create('prestasi', function (Blueprint $table): void {
+                $table->id('id_prestasi');
+                $table->foreignId('id_siswa')->constrained('siswa', 'id_siswa');
+                $table->foreignId('id_lomba')->constrained('lomba', 'id_lomba');
+                $table->string('juara', 50);
+                $table->text('sertifikat')->nullable();
+                $table->text('keterangan')->nullable();
             });
         } else {
             $this->fail('Koneksi database test bukan sqlite :memory: terisolasi; gagal tertutup demi keamanan Supabase bersama.');
@@ -107,14 +189,25 @@ class RealAuthTest extends TestCase
                 'nama' => $user->nama,
                 'role' => $role,
             ]);
-            $dashboard->assertViewHas('summary', [
-                'anggota' => null,
-                'pendaftaran_menunggu' => null,
-                'jadwal' => null,
-                'absensi' => null,
-                'prestasi' => null,
-                'tagihan_belum_lunas' => null,
-            ]);
+            $expectedSummary = $role === 'pembina'
+                ? [
+                    'anggota' => 0,
+                    'pendaftaran_menunggu' => null,
+                    'jadwal' => 0,
+                    'absensi' => 0,
+                    'prestasi' => 0,
+                    'tagihan_belum_lunas' => null,
+                ]
+                : [
+                    'anggota' => 0,
+                    'pendaftaran_menunggu' => 0,
+                    'jadwal' => 0,
+                    'absensi' => 0,
+                    'prestasi' => 0,
+                    'tagihan_belum_lunas' => 0,
+                ];
+
+            $dashboard->assertViewHas('summary', $expectedSummary);
 
             $this->post('/logout')->assertRedirect(route('login'));
             $this->assertGuest();

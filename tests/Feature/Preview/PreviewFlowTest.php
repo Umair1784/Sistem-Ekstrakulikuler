@@ -14,6 +14,15 @@ require 'vendor/autoload.php';
 
 $app = require 'bootstrap/app.php';
 $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
+$kernel->bootstrap();
+
+Illuminate\Support\Facades\Vite::clearResolvedInstance();
+$app->instance(Illuminate\Foundation\Vite::class, new class extends Illuminate\Foundation\Vite {
+    public function __invoke($entrypoints, $buildDirectory = null)
+    {
+        return new Illuminate\Support\HtmlString('');
+    }
+});
 
 $dispatch = function (string $method, string $uri, array $data = [], array $cookies = []) use ($kernel) {
     $request = Illuminate\Http\Request::create($uri, $method, $data, $cookies);

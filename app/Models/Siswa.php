@@ -56,4 +56,9 @@ class Siswa extends Model
     {
         return $this->hasMany(Pendaftaran::class, 'id_siswa', 'id_siswa');
     }
+
+    public function prestasi(): HasMany
+    {
+        return $this->hasMany(Prestasi::class, 'id_siswa', 'id_siswa');
+    }
 }

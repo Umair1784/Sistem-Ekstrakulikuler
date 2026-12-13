@@ -43,4 +43,14 @@ class Ekstrakurikuler extends Model
     {
         return $this->hasMany(Pengumuman::class, 'id_ekskul', 'id_ekskul');
     }
+
+    public function jadwal(): HasMany
+    {
+        return $this->hasMany(Jadwal::class, 'id_ekskul', 'id_ekskul');
+    }
+
+    public function lomba(): HasMany
+    {
+        return $this->hasMany(Lomba::class, 'id_ekskul', 'id_ekskul');
+    }
 }

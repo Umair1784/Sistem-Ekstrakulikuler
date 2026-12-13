@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PengumumanController;
+use App\Http\Controllers\RekapController;
 use App\Http\Controllers\TagihanController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -32,7 +33,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::middleware(['auth', 'account.active'])->group(function () use ($unimplemented) {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::post('/orang-tua/anak', $unimplemented)
+    Route::post('/orang-tua/anak', [DashboardController::class, 'selectChild'])
         ->middleware('role:orang_tua')
         ->name('orang-tua.anak.select');
 
@@ -134,7 +135,7 @@ Route::middleware(['auth', 'account.active'])->group(function () use ($unimpleme
     Route::get('/prestasi/{prestasi}/sertifikat', $unimplemented)->name('prestasi.sertifikat');
 
     // Rekap
-    Route::get('/rekap', $unimplemented)
+    Route::get('/rekap', [RekapController::class, 'index'])
         ->middleware('role:admin,pembina')
         ->name('rekap.index');
 });

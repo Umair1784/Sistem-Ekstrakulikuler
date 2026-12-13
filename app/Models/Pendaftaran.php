@@ -53,4 +53,9 @@ class Pendaftaran extends Model
     {
         return $this->hasMany(Tagihan::class, 'id_pendaftaran', 'id_pendaftaran');
     }
+
+    public function absensi(): HasMany
+    {
+        return $this->hasMany(Absensi::class, 'id_pendaftaran', 'id_pendaftaran');
+    }
 }

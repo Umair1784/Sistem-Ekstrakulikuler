@@ -3,7 +3,9 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PengumumanController;
+use App\Http\Controllers\TagihanController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -95,22 +97,22 @@ Route::middleware(['auth', 'account.active'])->group(function () use ($unimpleme
         ->name('absensi.verifikasi');
 
     // Tagihan & Pembayaran
-    Route::get('/tagihan', $unimplemented)
+    Route::get('/tagihan', [TagihanController::class, 'index'])
         ->middleware('role:admin,siswa,orang_tua')
         ->name('tagihan.index');
-    Route::middleware('role:admin')->group(function () use ($unimplemented) {
-        Route::get('/tagihan/create', $unimplemented)->name('tagihan.create');
-        Route::post('/tagihan', $unimplemented)->name('tagihan.store');
-        Route::get('/tagihan/{tagihan}/edit', $unimplemented)->name('tagihan.edit');
-        Route::patch('/tagihan/{tagihan}', $unimplemented)->name('tagihan.update');
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/tagihan/create', [TagihanController::class, 'create'])->name('tagihan.create');
+        Route::post('/tagihan', [TagihanController::class, 'store'])->name('tagihan.store');
+        Route::get('/tagihan/{tagihan}/edit', [TagihanController::class, 'edit'])->name('tagihan.edit');
+        Route::patch('/tagihan/{tagihan}', [TagihanController::class, 'update'])->name('tagihan.update');
     });
 
-    Route::get('/tagihan/{tagihan}/pembayaran', $unimplemented)
+    Route::get('/tagihan/{tagihan}/pembayaran', [PembayaranController::class, 'index'])
         ->middleware('role:admin,siswa,orang_tua')
         ->name('pembayaran.index');
-    Route::middleware('role:admin')->group(function () use ($unimplemented) {
-        Route::post('/tagihan/{tagihan}/pembayaran', $unimplemented)->name('pembayaran.store');
-        Route::patch('/pembayaran/{pembayaran}/verifikasi', $unimplemented)->name('pembayaran.verifikasi');
+    Route::middleware('role:admin')->group(function () {
+        Route::post('/tagihan/{tagihan}/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
+        Route::patch('/pembayaran/{pembayaran}/verifikasi', [PembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
     });
 
     // Lomba & Prestasi

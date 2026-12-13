@@ -13,40 +13,101 @@ class PreviewModuleController extends Controller
 {
     public function index(Request $request, string $module = 'modul'): View
     {
-        return view('preview.module-stub', array_merge(
+        $viewData = array_merge(
             CommonViewData::fromPreview($request),
             PreviewFixture::moduleDefaults($module),
             [
                 'module' => $module,
                 'action' => 'index',
             ]
-        ));
+        );
+
+        if ($module === 'ekstrakurikuler') {
+            $viewData['rows'] = is_array($viewData['rows'] ?? null) ? $viewData['rows'] : [];
+
+            return view('ekstrakurikuler.index', $viewData);
+        }
+
+        if ($module === 'pendaftaran') {
+            $viewData['rows'] = is_array($viewData['rows'] ?? null) ? $viewData['rows'] : [];
+            $viewData['options'] = is_array($viewData['options'] ?? null) ? $viewData['options'] : [];
+
+            return view('pendaftaran.index', $viewData);
+        }
+
+        if ($module === 'anggota') {
+            $viewData['rows'] = is_array($viewData['rows'] ?? null) ? $viewData['rows'] : [];
+
+            return view('anggota.index', $viewData);
+        }
+
+        if ($module === 'jadwal') {
+            $viewData['rows'] = is_array($viewData['rows'] ?? null) ? $viewData['rows'] : [];
+
+            return view('jadwal.index', $viewData);
+        }
+
+        if ($module === 'absensi') {
+            $viewData['rows'] = is_array($viewData['rows'] ?? null) ? $viewData['rows'] : [];
+            $viewData['rekap'] = is_array($viewData['rekap'] ?? null) ? $viewData['rekap'] : [];
+            $viewData['options'] = is_array($viewData['options'] ?? null) ? $viewData['options'] : [];
+
+            return view('absensi.index', $viewData);
+        }
+
+        return view('preview.module-stub', $viewData);
     }
 
     public function create(Request $request, string $module = 'modul'): View
     {
-        return view('preview.module-stub', array_merge(
+        $viewData = array_merge(
             CommonViewData::fromPreview($request),
             [
                 'module' => $module,
                 'action' => 'create',
                 'item' => [],
-                'options' => [],
+                'options' => match ($module) {
+                    'ekstrakurikuler' => ['id_pembina' => []],
+                    'jadwal' => ['id_ekskul' => []],
+                    default => [],
+                },
             ]
-        ));
+        );
+
+        if ($module === 'jadwal') {
+            return view('jadwal.form', $viewData);
+        }
+
+        return view(
+            $module === 'ekstrakurikuler' ? 'ekstrakurikuler.form' : 'preview.module-stub',
+            $viewData
+        );
     }
 
     public function edit(Request $request, string $module = 'modul'): View
     {
-        return view('preview.module-stub', array_merge(
+        $viewData = array_merge(
             CommonViewData::fromPreview($request),
             [
                 'module' => $module,
                 'action' => 'edit',
                 'item' => [],
-                'options' => [],
+                'options' => match ($module) {
+                    'ekstrakurikuler' => ['id_pembina' => []],
+                    'jadwal' => ['id_ekskul' => []],
+                    default => [],
+                },
             ]
-        ));
+        );
+
+        if ($module === 'jadwal') {
+            return view('jadwal.form', $viewData);
+        }
+
+        return view(
+            $module === 'ekstrakurikuler' ? 'ekstrakurikuler.form' : 'preview.module-stub',
+            $viewData
+        );
     }
 
     public function notImplemented(): Response

@@ -1,16 +1,16 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 
-/* ==========================================================================
-   EkskulKu Design System (Tahap 1 - P0-05)
+/* EkskulKu Design System (Tahap 1 - P0-05)
    Palet Brand Resmi:
-   - Golden Sand  : #E8C766 (soft highlight & elemen dekoratif)
-   - Amber Blaze  : #E8AF2E (aksen, highlight, & notifikasi)
-   - Azure Crest  : #3462AC (primary button, link, & elemen interaktif)
-   - Deep Midnight: #223164 (heading, teks penting, & navigasi aktif)
-   - Shadow Abyss : #0E2043 (sidebar & elemen gelap utama)
-   ========================================================================== */
+- Golden Sand  : #E8C766 (soft highlight & elemen dekoratif)
+- Amber Blaze  : #E8AF2E (aksen, highlight, & notifikasi)
+- Azure Crest  : #3462AC (primary button, link, & elemen interaktif)
+- Deep Midnight: #223164 (heading, teks penting, & navigasi aktif)
+- Shadow Abyss : #0E2043 (sidebar & elemen gelap utama)
+*/
 
+/* -1. Design Tokens & Variabel Global */
 :root {
     /* Brand Color Palette */
     --ek-golden-sand: #E8C766;
@@ -19,7 +19,7 @@
     --ek-deep-midnight: #223164;
     --ek-shadow-abyss: #0E2043;
 
-    /* RGB Components */
+    /* RGB Components (untuk kebutuhan transparansi rgba) */
     --ek-golden-sand-rgb: 232, 199, 102;
     --ek-amber-blaze-rgb: 232, 175, 46;
     --ek-azure-crest-rgb: 52, 98, 172;
@@ -70,7 +70,7 @@
     --ek-shadow-sm: 0 1px 3px rgba(var(--ek-shadow-abyss-rgb), 0.06), 0 1px 2px rgba(var(--ek-shadow-abyss-rgb), 0.04);
     --ek-shadow-md: 0 6px 20px rgba(var(--ek-shadow-abyss-rgb), 0.08);
 
-    /* Bootstrap 5 Variable Overrides */
+    /* Bootstrap 5 Variable Overrides (menyelaraskan komponen bawaan Bootstrap dengan palet EkskulKu) */
     --bs-primary: var(--ek-azure-crest);
     --bs-primary-rgb: var(--ek-azure-crest-rgb);
     --bs-secondary: var(--ek-deep-midnight);
@@ -87,7 +87,7 @@
     --bs-focus-ring-color: rgba(var(--ek-azure-crest-rgb), 0.25);
 }
 
-/* Base Styles */
+/* - 2. Base Styles & Tipografi Global */
 body.ek-body {
     background-color: var(--ek-bg-page);
     color: var(--ek-text-body);
@@ -100,7 +100,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--ek-text-heading);
 }
 
-/* Bootstrap Primary & Accent Button Integration */
+/* - 3. Kustomisasi Tombol Bootstrap & Aksen EkskulKu */
 .btn-primary {
     --bs-btn-bg: var(--ek-primary);
     --bs-btn-border-color: var(--ek-primary);
@@ -123,6 +123,7 @@ h1, h2, h3, h4, h5, h6,
     --bs-btn-focus-shadow-rgb: var(--ek-azure-crest-rgb);
 }
 
+/* Tombol aksen emas (Amber Blaze) untuk aksi sorotan utama */
 .btn-ek-accent {
     background-color: var(--ek-accent);
     border-color: var(--ek-accent);
@@ -137,7 +138,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--ek-shadow-abyss);
 }
 
-/* Foundation Surface & Utility Primitives */
+/* - 4. Surface Cards & Utility Primitives */
 .ek-surface,
 .ek-card {
     background-color: var(--ek-bg-surface);
@@ -156,22 +157,21 @@ h1, h2, h3, h4, h5, h6,
     border-left: 3px solid var(--ek-accent);
 }
 
+/* Banner penanda mode simulasi (EKSKULKU_MOCK=true) di bagian atas layar */
 .ek-preview-banner {
     background-color: var(--ek-warning-soft);
     border-bottom: 2px solid var(--ek-accent);
     color: var(--ek-shadow-abyss);
 }
 
-/* Form Control Focus Alignment */
+/* Konsistensi ring fokus input form */
 .form-control:focus,
 .form-select:focus {
     border-color: var(--ek-azure-crest);
     box-shadow: 0 0 0 0.2rem rgba(var(--ek-azure-crest-rgb), 0.18);
 }
 
-/* ==========================================================================
-   Guest & Login Page Foundation
-   ========================================================================== */
+/* - 5. Halaman Login & Autentikasi (Base Styles) */
 .ek-preview-badge {
     background-color: var(--ek-shadow-abyss);
     color: var(--ek-golden-sand);
@@ -296,6 +296,7 @@ h1, h2, h3, h4, h5, h6,
     border-color: var(--ek-border-color);
 }
 
+/* Tombol simulasi masuk cepat 4 role & badge role pada halaman login */
 .ek-preview-account-btn {
     border: 1px solid var(--ek-border-color);
     background-color: var(--ek-bg-page);
@@ -324,10 +325,7 @@ h1, h2, h3, h4, h5, h6,
     flex-shrink: 0;
 }
 
-/* ==========================================================================
-   Login page — desain final EkskulKu
-   ========================================================================== */
-
+/* - 6. Penyempurnaan Visual Halaman Login (Identitas Sekolah & Kartu Sign In) */
 .ek-login-shell {
     min-height: 100vh;
     background: var(--ek-bg-page);
@@ -358,7 +356,7 @@ h1, h2, h3, h4, h5, h6,
     background-color: var(--ek-shadow-abyss) !important;
 }
 
-/* Aksen gelombang emas di bagian bawah, seperti desain yang disetujui. */
+/* Aksen gelombang emas di bagian bawah. */
 .ek-login-hero::before {
     content: '';
     position: absolute;
@@ -498,6 +496,7 @@ h1, h2, h3, h4, h5, h6,
     height: 4px;
 }
 
+/* Kalibrasi proporsi tombol preview agar nama/email ter-truncate dan badge role utuh */
 .ek-preview-account-btn {
     min-width: 0;
     min-height: 44px;
@@ -568,9 +567,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 
-/* ==========================================================================
-   Final login layout — mengikuti screenshot referensi yang disetujui
-   ========================================================================== */
+/* - 7. Kalibrasi Final Split Diagonal & Proporsi Layar 16:9 Halaman Login */
 .ek-login-hero {
     position: relative;
     isolation: isolate;
@@ -598,7 +595,7 @@ h1, h2, h3, h4, h5, h6,
         width: 55%;
         max-width: 55%;
         min-height: 100vh;
-        /* Potongan miring diagonal persis seperti referensi */
+        /* Potongan miring diagonal persis */
         clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
         -webkit-clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
         padding-right: clamp(3rem, 5vw, 5.5rem) !important;
@@ -677,10 +674,7 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
-/* ==========================================================================
-   EkskulKu App Shell, Sidebar, Navbar & Shared Components (Tahap 2 - P0-05)
-   ========================================================================== */
-
+/* EkskulKu App Shell, Sidebar, Navbar & Shared Components */
 .ek-app-shell {
     display: flex;
     flex: 1 1 auto;
@@ -801,6 +795,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--ek-golden-sand);
 }
 
+/* Status menu navigasi aktif dengan indikator garis emas di sisi kiri */
 .ek-sidebar-link.is-active {
     background-color: var(--ek-sidebar-active-bg);
     color: var(--ek-sidebar-text-active);
@@ -820,7 +815,7 @@ h1, h2, h3, h4, h5, h6,
     color: rgba(255, 255, 255, 0.65);
 }
 
-/* Main Column & Navbar */
+/* Main Column & Top Navbar */
 .ek-app-main {
     flex: 1 1 auto;
     min-width: 0;
@@ -858,6 +853,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--ek-azure-crest);
 }
 
+/* Pill indikator Tahun Ajaran aktif & konteks Anak (khusus Orang Tua) di navbar */
 .ek-year-pill {
     display: inline-flex;
     align-items: center;
@@ -922,7 +918,7 @@ h1, h2, h3, h4, h5, h6,
     font-size: 0.78rem;
 }
 
-/* Shared Component: Alert */
+/* Shared Component: Alert (<x-alert>) */
 .ek-alert {
     border-radius: var(--ek-radius-md);
     border-width: 1px;
@@ -958,7 +954,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--ek-deep-midnight);
 }
 
-/* Shared Component: Badge */
+/* Shared Component: Badge (<x-badge>) */
 .ek-badge {
     display: inline-flex;
     align-items: center;
@@ -1013,7 +1009,7 @@ h1, h2, h3, h4, h5, h6,
     border: 1px solid var(--ek-border-color);
 }
 
-/* Shared Component: Empty State */
+/* Shared Component: Empty State (<x-empty-state>) */
 .ek-empty-state {
     background-color: var(--ek-bg-surface);
     border: 1px dashed var(--ek-border-color);
@@ -1035,7 +1031,7 @@ h1, h2, h3, h4, h5, h6,
     justify-content: center;
 }
 
-/* Shared Component: Page Header */
+/* Shared Component: Page Header (<x-page-header>) */
 .ek-page-header {
     padding-bottom: 1rem;
     margin-bottom: 1.5rem;
@@ -1056,7 +1052,7 @@ h1, h2, h3, h4, h5, h6,
     margin-bottom: 0;
 }
 
-/* Shared Component: Stat Card */
+/* Shared Component: Stat Card (<x-stat-card>) */
 .ek-stat-card {
     background-color: var(--ek-bg-surface);
     border: 1px solid var(--ek-border-color);
@@ -1132,7 +1128,7 @@ h1, h2, h3, h4, h5, h6,
     font-size: 0.72rem !important;
 }
 
-/* Shared Component: Field Error */
+/* Shared Component: Field Error (<x-field-error>) */
 .ek-field-error {
     display: flex;
     align-items: center;
@@ -1142,10 +1138,8 @@ h1, h2, h3, h4, h5, h6,
     margin-top: 0.3rem;
 }
 
-/* ==========================================================================
-   Dashboard Cards, Hero Banner & Quick Actions (Tahap 3 - P0-05)
-   ========================================================================== */
-
+/*  Dashboard Cards, Hero Banner & Quick Actions  */
+/* Hero banner sambutan di bagian atas dashboard dengan gradien dan foto latar */
 .ek-hero-banner {
     position: relative;
     isolation: isolate;
@@ -1244,6 +1238,7 @@ h1, h2, h3, h4, h5, h6,
     letter-spacing: -0.01em;
 }
 
+/* Kartu pintasan aksi cepat (Quick Actions) di setiap dashboard role */
 .ek-quick-action {
     display: flex;
     align-items: center;
@@ -1296,6 +1291,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--ek-deep-midnight);
 }
 
+/* Kartu pemilih anak & ringkasan siswa aktif khusus dashboard Orang Tua */
 .ek-child-selector-card {
     background-color: var(--ek-bg-surface);
     border: 1px solid var(--ek-border-color);
@@ -1311,10 +1307,7 @@ h1, h2, h3, h4, h5, h6,
     border-radius: var(--ek-radius-sm);
 }
 
-/* ==========================================================================
-   Compact Data Table & Form Cards (Tahap 4 - P1-01 Akun)
-   ========================================================================== */
-
+/*   Compact Data Table & Form Cards  */
 .ek-card-header {
     padding: 0.75rem 1rem;
     background-color: var(--ek-bg-surface);
@@ -1330,6 +1323,7 @@ h1, h2, h3, h4, h5, h6,
     margin-bottom: 0;
 }
 
+/* Tabel data ringkas dengan header bernuansa subtle dan highlight baris saat hover */
 .ek-table {
     --bs-table-bg: transparent;
     --bs-table-hover-bg: rgba(var(--ek-azure-crest-rgb), 0.04);
@@ -1358,6 +1352,7 @@ h1, h2, h3, h4, h5, h6,
     border-bottom: 0;
 }
 
+/* Avatar inisial nama pada baris tabel daftar akun */
 .ek-row-avatar {
     width: 32px;
     height: 32px;

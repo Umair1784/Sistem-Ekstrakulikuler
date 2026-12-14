@@ -1,6 +1,6 @@
 ## Ringkasan Perubahan (UI Modul Ekstrakurikuler, Pendaftaran, Anggota, Jadwal & Absensi)
 
-Perubahan ini menyelesaikan implementasi antarmuka (*Frontend UI*) untuk lima modul yang menjadi tanggung jawab Dhela sebagai Front-end Developer pada proyek **Sistem Ekstrakurikuler (EkskulKu)**. Implementasi menggunakan Laravel Blade dan Bootstrap 5, dengan mengacu pada ketentuan `FRONTEND.md`, kontrak data `INTEGRATION.md`, serta kebutuhan pada PRD.
+Perubahan ini menyelesaikan implementasi antarmuka (*Frontend UI*) untuk lima modul yang menjadi tanggung jawab aku sebagai Front-end Developer pada proyek **Sistem Ekstrakurikuler (EkskulKu)**. Implementasi menggunakan Laravel Blade dan Bootstrap 5, dengan mengacu pada ketentuan `FRONTEND.md`, kontrak data `INTEGRATION.md`, serta kebutuhan pada PRD.
 
 ---
 
@@ -54,12 +54,14 @@ File:
 File:
 - `resources/views/absensi/index.blade.php`
 
-- Membuat halaman absensi dengan tampilan yang menyesuaikan role pengguna.
+- Membuat halaman antarmuka absensi dengan tampilan yang menyesuaikan role pengguna.
 - Menyediakan tampilan check-in kehadiran untuk siswa.
-- Menyediakan tampilan pencatatan kehadiran manual dan verifikasi untuk Pembina.
-- Menampilkan riwayat kehadiran dan rekap absensi.
-- Menampilkan informasi status kehadiran, seperti hadir, izin, sakit, dan alfa.
+- Menyediakan tampilan pencatatan kehadiran manual dan verifikasi kehadiran oleh Pembina.
+- Menampilkan riwayat kehadiran siswa beserta informasi status kehadiran.
+- Menyediakan tampilan rekap absensi yang memuat jumlah hadir, izin, sakit, alfa, dan persentase kehadiran.
+- Menampilkan status kehadiran seperti hadir, izin, sakit, dan alfa sesuai data yang diberikan oleh controller/presenter.
 
+  Catatan : Implementasi pada tahap ini berfokus pada antarmuka (UI) dan penggunaan data sesuai kontrak INTEGRATION.md. Proses penyimpanan, check-in, pencatatan manual, dan verifikasi tetap memerlukan pengujian integrasi dengan backend.
 ---
 
 ### Batas Perubahan & Integrasi

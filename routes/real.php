@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AnggotaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PembayaranController;
@@ -83,7 +84,7 @@ Route::middleware(['auth', 'account.active'])->group(function () use ($unimpleme
         ->middleware('role:admin')
         ->name('pendaftaran.keputusan');
 
-    Route::get('/anggota', $unimplemented)->name('anggota.index');
+    Route::get('/anggota', [AnggotaController::class, 'index'])->name('anggota.index');
 
     // Jadwal
     Route::get('/jadwal', [JadwalController::class, 'index'])

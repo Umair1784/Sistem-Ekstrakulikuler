@@ -14,9 +14,22 @@ class StoreEkstrakurikulerRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $this->merge([
+        $normalized = [
             'nama_ekskul' => trim((string) $this->input('nama_ekskul')),
-        ]);
+        ];
+
+        if (is_string($this->input('id_pembina'))) {
+            $normalized['id_pembina'] = trim($this->input('id_pembina'));
+        }
+
+        foreach (['deskripsi', 'visi', 'misi'] as $field) {
+            if (is_string($this->input($field))) {
+                $trimmed = trim($this->input($field));
+                $normalized[$field] = $trimmed === '' ? null : $trimmed;
+            }
+        }
+
+        $this->merge($normalized);
     }
 
     public function rules(): array

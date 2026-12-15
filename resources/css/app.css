@@ -356,7 +356,7 @@ h1, h2, h3, h4, h5, h6,
     background-color: var(--ek-shadow-abyss) !important;
 }
 
-/* Aksen gelombang emas di bagian bawah. */
+/* elemen gelombang emas di bawah. */
 .ek-login-hero::before {
     content: '';
     position: absolute;
@@ -595,7 +595,7 @@ h1, h2, h3, h4, h5, h6,
         width: 55%;
         max-width: 55%;
         min-height: 100vh;
-        /* Potongan miring diagonal persis */
+        /* Potongan miring diagonal */
         clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
         -webkit-clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
         padding-right: clamp(3rem, 5vw, 5.5rem) !important;
@@ -1138,7 +1138,7 @@ h1, h2, h3, h4, h5, h6,
     margin-top: 0.3rem;
 }
 
-/*  Dashboard Cards, Hero Banner & Quick Actions  */
+/* Dashboard Cards, Hero Banner & Quick Actions */
 /* Hero banner sambutan di bagian atas dashboard dengan gradien dan foto latar */
 .ek-hero-banner {
     position: relative;
@@ -1307,7 +1307,7 @@ h1, h2, h3, h4, h5, h6,
     border-radius: var(--ek-radius-sm);
 }
 
-/*   Compact Data Table & Form Cards  */
+/* Compact Data Table & Form Cards */
 .ek-card-header {
     padding: 0.75rem 1rem;
     background-color: var(--ek-bg-surface);

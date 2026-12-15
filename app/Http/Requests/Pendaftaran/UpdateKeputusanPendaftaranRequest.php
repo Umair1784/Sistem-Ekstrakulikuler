@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Pendaftaran;
 
+use App\Models\Pendaftaran;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -9,16 +10,31 @@ class UpdateKeputusanPendaftaranRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->role === 'admin';
+        $pendaftaran = $this->route('pendaftaran');
+
+        return $pendaftaran instanceof Pendaftaran
+            && ($this->user()?->can('decide', $pendaftaran) ?? false);
     }
 
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->input('keputusan'))) {
+            $this->merge([
+                'keputusan' => mb_strtolower(trim($this->input('keputusan'))),
+            ]);
+        }
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         return [
-            'status' => [
+            'keputusan' => [
                 'required',
                 'string',
-                Rule::in(['approved', 'rejected']),
+                Rule::in(['disetujui', 'ditolak']),
             ],
         ];
     }

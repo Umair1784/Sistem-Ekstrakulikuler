@@ -83,6 +83,18 @@
                                             <p class="small mb-0">{{ $row['misi'] }}</p>
                                         </div>
                                     @endif
+
+                                    @if ($isAdmin && !empty($row['id_ekskul']))
+                                        <div class="border-top mt-3 pt-3 d-flex justify-content-end">
+                                            <a
+                                                href="{{ route('ekstrakurikuler.edit', ['ekskul' => $row['id_ekskul']]) }}"
+                                                class="btn btn-outline-primary btn-sm px-3 d-inline-flex align-items-center gap-1"
+                                            >
+                                                <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                                                <span>Edit</span>
+                                            </a>
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                         </article>

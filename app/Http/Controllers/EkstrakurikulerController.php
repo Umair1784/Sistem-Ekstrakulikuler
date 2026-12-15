@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Ekstrakurikuler\StoreEkstrakurikulerRequest;
 use App\Http\Requests\Ekstrakurikuler\UpdateEkstrakurikulerRequest;
 use App\Models\Ekstrakurikuler;
-use App\Models\Pembina;
 use App\Services\EkstrakurikulerService;
 use App\Support\ViewData\CommonViewData;
+use App\Support\ViewData\EkstrakurikulerViewData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -29,7 +29,7 @@ class EkstrakurikulerController extends Controller
         return view('ekstrakurikuler.index', array_merge(
             CommonViewData::fromReal($request),
             [
-                'items' => $this->ekstrakurikulerService->list(),
+                'rows' => EkstrakurikulerViewData::rows($this->ekstrakurikulerService->list()),
             ]
         ));
     }
@@ -44,8 +44,8 @@ class EkstrakurikulerController extends Controller
         return view('ekstrakurikuler.form', array_merge(
             CommonViewData::fromReal($request),
             [
-                'item' => new Ekstrakurikuler(),
-                'pembinaOptions' => $this->pembinaOptions(),
+                'item' => EkstrakurikulerViewData::defaultItem(),
+                'options' => EkstrakurikulerViewData::options(),
             ]
         ));
     }
@@ -53,9 +53,8 @@ class EkstrakurikulerController extends Controller
     /**
      * Menyimpan ekstrakurikuler baru.
      */
-    public function store(
-        StoreEkstrakurikulerRequest $request
-    ): RedirectResponse {
+    public function store(StoreEkstrakurikulerRequest $request): RedirectResponse
+    {
         $this->ekstrakurikulerService->create($request->validated());
 
         return redirect()
@@ -66,19 +65,17 @@ class EkstrakurikulerController extends Controller
     /**
      * Menampilkan form edit ekstrakurikuler.
      */
-    public function edit(
-        Request $request,
-        Ekstrakurikuler $ekskul
-    ): View {
+    public function edit(Request $request, Ekstrakurikuler $ekskul): View
+    {
         Gate::authorize('update', $ekskul);
+
+        $found = $this->ekstrakurikulerService->find($ekskul->getKey());
 
         return view('ekstrakurikuler.form', array_merge(
             CommonViewData::fromReal($request),
             [
-                'item' => $this->ekstrakurikulerService->find(
-                    $ekskul->getKey()
-                ),
-                'pembinaOptions' => $this->pembinaOptions(),
+                'item' => EkstrakurikulerViewData::item($found),
+                'options' => EkstrakurikulerViewData::options(),
             ]
         ));
     }
@@ -86,27 +83,12 @@ class EkstrakurikulerController extends Controller
     /**
      * Memperbarui ekstrakurikuler.
      */
-    public function update(
-        UpdateEkstrakurikulerRequest $request,
-        Ekstrakurikuler $ekskul
-    ): RedirectResponse {
-        $this->ekstrakurikulerService->update(
-            $ekskul,
-            $request->validated()
-        );
+    public function update(UpdateEkstrakurikulerRequest $request, Ekstrakurikuler $ekskul): RedirectResponse
+    {
+        $this->ekstrakurikulerService->update($ekskul, $request->validated());
 
         return redirect()
             ->route('ekstrakurikuler.index')
             ->with('success', 'Ekstrakurikuler berhasil diperbarui.');
-    }
-
-    /**
-     * Mengambil daftar pembina untuk pilihan pada form.
-     */
-    private function pembinaOptions()
-    {
-        return Pembina::query()
-            ->orderBy('nama_pembina')
-            ->get(['id_pembina', 'nama_pembina']);
     }
 }

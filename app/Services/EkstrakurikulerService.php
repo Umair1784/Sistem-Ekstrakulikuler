@@ -17,6 +17,7 @@ class EkstrakurikulerService
         return Ekstrakurikuler::query()
             ->with('pembina')
             ->orderBy('nama_ekskul')
+            ->orderBy('id_ekskul')
             ->get();
     }
 

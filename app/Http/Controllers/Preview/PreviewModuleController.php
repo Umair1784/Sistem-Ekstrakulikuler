@@ -55,6 +55,12 @@ class PreviewModuleController extends Controller
             return view('absensi.index', $viewData);
         }
 
+        if ($module === 'pengumuman') {
+            $viewData['rows'] = is_array($viewData['rows'] ?? null) ? $viewData['rows'] : [];
+
+            return view('pengumuman.index', $viewData);
+        }
+
         return view('preview.module-stub', $viewData);
     }
 
@@ -68,7 +74,7 @@ class PreviewModuleController extends Controller
                 'item' => [],
                 'options' => match ($module) {
                     'ekstrakurikuler' => ['id_pembina' => []],
-                    'jadwal' => ['id_ekskul' => []],
+                    'jadwal', 'pengumuman' => ['id_ekskul' => []],
                     default => [],
                 },
             ]
@@ -76,6 +82,10 @@ class PreviewModuleController extends Controller
 
         if ($module === 'jadwal') {
             return view('jadwal.form', $viewData);
+        }
+
+        if ($module === 'pengumuman') {
+            return view('pengumuman.form', $viewData);
         }
 
         return view(
@@ -94,7 +104,7 @@ class PreviewModuleController extends Controller
                 'item' => [],
                 'options' => match ($module) {
                     'ekstrakurikuler' => ['id_pembina' => []],
-                    'jadwal' => ['id_ekskul' => []],
+                    'jadwal', 'pengumuman' => ['id_ekskul' => []],
                     default => [],
                 },
             ]
@@ -102,6 +112,10 @@ class PreviewModuleController extends Controller
 
         if ($module === 'jadwal') {
             return view('jadwal.form', $viewData);
+        }
+
+        if ($module === 'pengumuman') {
+            return view('pengumuman.form', $viewData);
         }
 
         return view(

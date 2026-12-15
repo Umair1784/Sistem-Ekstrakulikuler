@@ -331,7 +331,7 @@ class RealAuthTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_unauthorized_role_on_503_route_receives_403_while_authorized_role_receives_503(): void
+    public function test_role_middleware_enforces_403_for_unauthorized_role_and_allows_authorized_role(): void
     {
         $siswa = User::query()->create([
             'nama' => 'Siswa Test',
@@ -350,7 +350,11 @@ class RealAuthTest extends TestCase
         ]);
 
         $this->actingAs($siswa)->get('/akun')->assertForbidden();
-        $this->actingAs($siswa)->patch('/pendaftaran/1/keputusan')->assertForbidden();
-        $this->actingAs($admin)->patch('/pendaftaran/1/keputusan')->assertStatus(503);
+        $this->actingAs($siswa)->get('/ekstrakurikuler/create')->assertForbidden();
+        $this->actingAs($siswa)->get('/rekap')->assertForbidden();
+        $this->actingAs($admin)->post('/pendaftaran', [])->assertForbidden();
+
+        $this->actingAs($admin)->get('/akun')->assertOk();
+        $this->actingAs($admin)->get('/rekap')->assertOk();
     }
 }
